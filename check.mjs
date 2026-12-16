@@ -567,6 +567,13 @@ test('the MAKEBOOK essay is readable without scripts, linked, and matches its me
     assert.equal(schema['@type'], 'BlogPosting');
     assert.equal(schema.author['@id'], 'https://er-s-an.github.io/#person');
     assert.equal(schema.about.name, 'MAKEBOOK');
+    assert.ok(visible.includes(schema.headline), 'writing index uses the published title');
+    assert.ok(schema.citation.includes('https://withbites.com/pos-partners'));
+    for (const ref of schema.citation) assert.ok(essay.includes('href="' + ref + '"'));
+    const body = essay.split('<article>')[1].split('</article>')[0];
+    assert.match(body, /Bites/);
+    assert.match(body, code === 'zh' ? /跨境贸易网络/ : /cross-border trade network/);
+    assert.match(body, code === 'zh' ? /7,600 港元/ : /HK\$7,600/);
     assert.equal(schema.url, url);
     assert.equal(essay.match(/<h1>(.*?)<\/h1>/)[1].replaceAll('<br>', ''), schema.headline);
     assert.ok(essay.includes('<time datetime="' + schema.datePublished + '"'));
@@ -578,7 +585,10 @@ test('the MAKEBOOK essay is readable without scripts, linked, and matches its me
     }
     const image = readFileSync(new URL('.' + new URL(schema.image).pathname, import.meta.url));
     assert.deepEqual([image.readUInt32BE(16), image.readUInt32BE(20)], [1200, 630]);
-    if (code === 'zh') assert.ok(feed.includes('<link>' + url + '</link>'));
+    if (code === 'zh') {
+      assert.ok(feed.includes('<link>' + url + '</link>'));
+      assert.ok(feed.includes('<title>' + schema.headline + '</title>'));
+    }
   }
 });
 

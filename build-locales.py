@@ -207,6 +207,18 @@ def render_case_studies():
 POSTS = json.loads((ROOT / "blog-posts.json").read_text())
 
 
+def post_paragraphs(section):
+    """Link cited phrases once, without allowing raw HTML in the article."""
+    paragraphs = [html.escape(text) for text in section["paragraphs"]]
+    for phrase, url in section.get("references", []):
+        assert urlsplit(url).scheme == "https" and urlsplit(url).netloc, url
+        label = html.escape(phrase)
+        index = next(i for i, text in enumerate(paragraphs) if label in text)
+        link = f'<a href="{html.escape(url, quote=True)}">{label}</a>'
+        paragraphs[index] = paragraphs[index].replace(label, link, 1)
+    return [f"<p>{text}</p>" for text in paragraphs]
+
+
 def render_posts():
     organization = schema["mainEntity"]["worksFor"]
     template = (ROOT / "post-template.html").read_text()
@@ -219,7 +231,7 @@ def render_posts():
             data = post[code]
             path = f"{code}/blog/{slug}"
             url = f"{BASE}/{path}/"
-            image = f"{BASE}/assets/{slug}-{code}.png"
+            image = f"{BASE}/assets/{slug}-{code}.png?v=2"
             lang = "zh-Hans" if cn else "en"
             post_schema = {
                 "@context": "https://schema.org", "@type": "BlogPosting",
@@ -229,13 +241,14 @@ def render_posts():
                 "author": {"@type": "Person", "@id": BASE + "/#person", "name": data["author"],
                            "url": f"{BASE}/{code}/", "jobTitle": "CTO", "worksFor": organization},
                 "about": organization,
+                "citation": [url for part in data["sections"] for _, url in part.get("references", [])],
             }
             toc, sections = [], []
             for section in data["sections"]:
                 sid = html.escape(section["id"])
                 toc.append(f'<a href="#{sid}">{html.escape(section["nav"])}</a>')
                 parts = [f'<section id="{sid}"><h2>{html.escape(section["title"])}</h2>']
-                parts.extend(f'<p>{html.escape(p)}</p>' for p in section["paragraphs"])
+                parts.extend(post_paragraphs(section))
                 if section.get("quote"):
                     parts.append(f'<blockquote>{html.escape(section["quote"])}</blockquote>')
                 sections.append("\n            ".join(parts) + "\n          </section>")
@@ -259,8 +272,6 @@ def render_posts():
             labels.update({k: v for k, v in data.items() if isinstance(v, str)})
             tokens = {k: html.escape(v) for k, v in labels.items()}
             tokens["headline"] = tokens["title"]
-            if cn:
-                tokens["headline"] = tokens["title"].replace("，", "，<br>", 1)
             tokens.update(markup)
             output = re.sub(r'\{\{(\w+)\}\}', lambda match: tokens[match[1]], template)
             assert "{{" not in output, path

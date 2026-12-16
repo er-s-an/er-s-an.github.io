@@ -6,8 +6,8 @@
     <description>谢佳辰的创业笔记、工程实践与模型评测</description>
     <language>zh-CN</language>
     <item>
-      <title>AI Agent 会付款，谁来验收？</title>
-      <description>MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。</description>
+      <title>如果未来的买家和卖家都是 AI</title>
+      <description>从 Bites 的一份外卖到两万个定制餐盒，MAKEBOOK CTO 谢佳辰讲述企业和 AI Agent 如何共用一套跨境贸易系统，从核对交付、按约结算，到凭履约记录赢得下一笔生意。</description>
       <link>https://er-s-an.github.io/zh/blog/makebook/</link>
       <guid>https://er-s-an.github.io/zh/blog/makebook/</guid>
       <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>

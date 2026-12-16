@@ -3,78 +3,107 @@
     "slug": "makebook",
     "date": "2026-12-16",
     "zh": {
-      "title": "AI Agent 会付款，谁来验收？",
-      "metaTitle": "AI Agent 会付款，谁来验收？MAKEBOOK 的交易履约与结算｜谢佳辰",
-      "description": "MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。",
-      "lead": "支付回执记录了钱去了哪里。MAKEBOOK 把合同条款、交付凭证和已付款项放在一起核对，帮助平台和 AI Agent 判断该付多少、何时付。",
+      "title": "如果未来的买家和卖家都是 AI",
+      "metaTitle": "如果未来的买家和卖家都是 AI｜MAKEBOOK 与跨境贸易的未来 · 谢佳辰",
+      "description": "从 Bites 的一份外卖到两万个定制餐盒，MAKEBOOK CTO 谢佳辰讲述企业和 AI Agent 如何共用一套跨境贸易系统，从核对交付、按约结算，到凭履约记录赢得下一笔生意。",
+      "lead": "“还是昨天那家，少放点辣。”个人 Agent 可以替你点一碗面。那谁来替餐厅订下装面的两万个餐盒？",
       "author": "谢佳辰 Caesar",
       "eyebrow": "创业笔记",
       "sections": [
         {
           "id": "problem",
-          "nav": "为什么是现在",
-          "title": "一张签收单，回答不了财务的问题",
+          "nav": "餐厅的下一单",
+          "title": "一顿午饭，两笔生意",
           "paragraphs": [
-            "设想一家做跨境采购的公司。物流显示货已签收，仓库发现部分货物需要复检。采购说合同允许分批结算，财务提醒大家，上周已经付过一笔定金。",
-            "供应商现在能拿到多少钱？哪一部分要再等等？财务得把合同、入库单、质检记录和银行回单摊在一起，才能给出答案。",
-            "把采购交给 AI Agent，这道题就变得更具体了。人能听懂“先付没问题的那部分”。要让软件照做，得先讲清楚谁有权确认收货、哪份记录有效、哪些款项已经在途，以及什么时候必须停下来找人。"
+            "在美国，食客已经可以在 ChatGPT 里通过 Bites 点餐。Bites 主打菜品与堂食同价。订单直接进入餐厅原有的收银系统，后厨照常出餐。",
+            "最有意思的是这家餐厅的下一张订单。轮到它当买家了。",
+            "想象一家连锁面馆要开新店。办公 Agent 算好餐盒用量，向三家海外工厂询价。一家报价最低，另一家愿意先发一半，能赶上开业。面馆选了后者。工厂的销售 Agent 确认排期，双方敲定两万个定制餐盒，分两批交付。",
+            "聊天窗口可以关了。这笔生意才刚开始。"
           ],
-          "quote": "付款可以在几秒内完成。履约却常常分成几批，跨过好几个系统。"
+          "references": [
+            [
+              "Bites",
+              "https://withbites.com/"
+            ],
+            [
+              "餐厅原有的收银系统",
+              "https://withbites.com/pos-partners"
+            ]
+          ]
         },
         {
           "id": "product",
-          "nav": "产品怎么做",
-          "title": "让每个结算结果都能回到原始凭证",
+          "nav": "今天的订单",
+          "title": "有争议的是 400 只，为什么整批货款都要等？",
           "paragraphs": [
-            "MAKEBOOK 为交易平台、支付团队和 AI Agent 提供交易履约与结算基础设施。接入方通过 API 提交双方确认的条款，指定哪些来源可以提供证据。系统保留规则与证据的版本，返回可验签的判定。接入方可以查清这次判定采用了哪份约定、哪些凭证，以及结论为什么发生变化。",
-            "跨境采购里，承运人能证明包裹送达，仓库能确认实收数量，质检记录能说明哪些货物合格。如果合同允许分批结算，已经验收的部分可以先对账，有争议的部分留给复核。企业仍能沿用原来的付款渠道和审批流程。",
-            "服务交易的证据又不一样。双方可以在开工前约定交付物、期限、异议期和复核人。采用锁款结算时，满足约定后放款，符合退款条件时退款。遇到争议，资金继续锁定，等待约定的复核人处理。"
+            "把时间拉回今天。就算这笔生意是采购员和工厂打电话谈成的，到货后也会遇到同一个问题。",
+            "拿这笔假设的订单算一算。首批一万只餐盒到了，仓库全部签收。质检放行了 9,600 只，另外 400 只的商标颜色偏浅，工厂认为色差在约定范围内。",
+            "每只 1 港元。双方约定按验收数量分批结算，首批抵扣 2,000 港元预付款。这样，买方财务可以先报批 7,600 港元，工厂能先收到合格部分的货款。双方只需要复核那 400 只。",
+            "MAKEBOOK 正在为企业和 AI Agent 搭建一个跨境贸易网络。第一步是帮买卖双方核对交付、按约结算。",
+            "采购平台可以通过 API 接入现有的订单、验收记录和付款凭证。MAKEBOOK 对照合同逐笔核算。买家看得清这次能付多少，供应商也知道哪部分还在等谁确认。双方都能查到判定的依据。",
+            "MAKEBOOK 已经开始用真实资金结算。即使采购、验收和批款一直由人来做，这套流程今天就用得上。"
           ]
         },
         {
           "id": "agent",
-          "nav": "Agent 的权限",
-          "title": "能谈条件的 Agent，也得知道何时停手",
+          "nav": "Agent 接手",
+          "title": "Agent 上班第一天，接手一笔未完成的订单",
           "paragraphs": [
-            "假设一个采购 Agent 收到供应商的邮件，说复检已经通过。合同约定的证据来源却是买方仓库。下一步应该是向仓库补取记录。即使邮件写得再肯定，也不能替代仓库验收。",
-            "通过 MCP，Agent 能创建和跟踪交易，查询还缺什么材料。提交条款、确认交付和授权付款各有自己的权限边界。企业可以先把追踪与核对交给软件，把付款决定留在原有流程里。"
+            "也许再过几个月，一些企业就愿意把日常跟单交给办公 Agent。那时，它得先接着做完同事手里的活。",
+            "还是那批餐盒。首笔 7,600 港元已经到账。第二天，复核人又放行了 300 只。仓库把更新后的验收单发了两遍。财务问，这次还要付多少？",
+            "只需再付 300 港元。已验收的餐盒总值 9,900 港元，扣掉 2,000 港元预付款和已付的 7,600 港元。重复发来的验收单只算一次。剩下 100 只，等工厂补印。",
+            "Bites 让厨房继续用熟悉的收银系统。这个思路放到跨境贸易里，就是让 Agent 接着用采购员手里的订单号。",
+            "现在，Agent 已经可以通过 MCP 在 MAKEBOOK 创建和跟踪服务订单。跨境采购也要做到这一步。平台接好仓库和付款系统，以后只要给 Agent 开通查询权限，它就能看到同一份合同、同一批凭证和每笔已付款。换个模型，也不用再接一次仓库。验收和批款的权限仍由企业分配。"
           ],
-          "quote": "授权 Agent 谈价格，和授权它把钱付出去，是两个决定。"
+          "quote": "企业把采购交给 Agent 时，最省事的选择，就是让它沿用已经跑通的那套系统。"
         },
         {
           "id": "engineering",
-          "nav": "工程难点",
-          "title": "平台自己写几条规则，够用吗？",
+          "nav": "为什么做履约",
+          "title": "一百家工厂都能报价，哪家能准时交货？",
           "paragraphs": [
-            "如果每次都是整批交货、一次验收、一次付清，平台自己写个判断就够了。复杂性出现在第二天。仓库更正了昨天的实收数量，银行回单晚到了一小时，物流系统又把同一次签收推送了两遍。",
-            "财务需要同时回答两个问题。按昨天掌握的材料，当时为什么批准付款？按今天更正的记录，现在还有多少可以付？直接覆盖旧数据会丢掉第一个答案，把所有记录相加又可能重复付款。",
-            "这就是 MAKEBOOK 值得反复打磨的地方。每次更正都要能追溯到原记录，重发的凭证只能算一次，在途款项也要单独核对。能把这套处理方法复用到下一家平台，客户才有理由接入一套现成的服务。"
+            "如果采购 Agent 一早上就能问遍一百家工厂，拿到报价会很容易。更值得花时间弄清楚的是，哪家答应周五送达的工厂，真能赶在面馆开门前把货放到后厨？",
+            "这也是做履约系统最难的地方。承运人能证明货送到了，仓库能确认实收数量，质检员才知道颜色对不对。记录还可能迟到、重复或者被更正。MAKEBOOK 保留每次判断用到的条款和凭证，财务能查清昨天为什么付了 7,600 港元，也能复核今天为什么只需再付 300 港元。",
+            "这就是我理解的 Agent Trading。买卖双方授权各自的 Agent 去询价、谈条件、跟进交付。真正需要店长拍板的，可能只剩一个问题。要是补印赶不上开业，能不能接受这点色差？"
           ]
         },
         {
           "id": "business",
           "nav": "谁会付费",
-          "title": "先从反复核对尾款的团队做起",
+          "title": "先帮已经在做生意的人",
           "paragraphs": [
-            "最想合作的是有持续采购量、经常分批交货的跨境平台，以及替多家商户处理结算的团队。它们已经有支付工具，难的是每次凭证更新后，都要重新算出哪部分可以付、哪部分已经付过。",
-            "接入可以从一份脱敏的历史记录开始。把当时能看到的凭证交给 MAKEBOOK，再和财务当时的决定逐项比较。差异解释清楚后，选一条业务线路并行运行，企业照常审批付款。",
-            "商业模式计划采用企业订阅加超额按单计费。同一笔交易分批验收、补交凭证或反复复核，只计算一次用量。客户愿不愿意持续付费，要看每笔交易少了几次人工核对、从验收到财务确认缩短了多久。"
+            "最想先服务的是经常分批收货的跨境采购平台，以及替多家商户对账的结算团队。他们已经有买家、有供应商，也有每天等着核对的账单。",
+            "接入可以从一条贸易线路开始。先拿脱敏的历史订单，按凭证当时到达的顺序重算一遍。和财务逐项核清差异，再跟着新订单并行跑。付款依然由客户审批。",
+            "计划向企业收取订阅费，超出额度后按交易计费。一笔订单补交几次凭证，都只算一单。值不值得续费，可以看每笔订单少了几次人工核对，从仓库验收到财务确认缩短了多久。"
           ]
         },
         {
-          "id": "team",
-          "nav": "进展与团队",
-          "title": "已经开始用真实资金结算",
+          "id": "network",
+          "nav": "从复购到新客户",
+          "title": "“照上次的来，这次别再印浅了。”",
           "paragraphs": [
-            "MAKEBOOK 已开始使用真实资金进行交易结算。接下来要验证两件事。新企业接入时，能否只配置规则就复用同一套接口？遇到凭证更正、分批交付和争议时，财务能否独立复核每次判断？",
-            "MAKEBOOK 成立于 2026 年 7 月。团队由创始人兼 CEO Alan Yang、CTO 谢佳辰（Caesar Xie）和 COO Lele Li 组成。作为 CTO，我负责平台与智能合约开发，尤其关注规则怎么执行、证据怎么追溯，以及哪些决定必须留给人。",
-            "项目获得 AdventureX 2026 杭州站 Injective 区块链 × AI 创新赛道一等奖，目前由 Ninja Labs 孵化。"
+            "一个月后，面馆又要订餐盒了。假如上次的色样、复核意见和补印结果都留在订单里，采购 Agent 就能把最后确认的色样附进询价单，找老工厂复购。",
+            "偏偏这次，老工厂排满了。",
+            "设想一下接下来会发生什么。经买方授权，采购 Agent 把同一份需求发给几家备选工厂。一家从没和面馆做过生意的工厂，愿意出示几笔可核验的履约记录。它做过同样的工艺，也按时交过同样急的订单。面馆多了一个判断依据，工厂也有机会凭过去的交付赢得一位新客户。",
+            "跨平台分享哪些记录，需要交易方明确授权。客户名单、成交底价这类信息，应当留在原来的业务系统里。",
+            "当全球各地的买家能据此挑选供应商，工厂也能带着自己的交付记录去接新订单，MAKEBOOK 就有机会让双方的 Agent 在这里找到彼此、谈妥条件，再把下一笔生意做完。"
+          ],
+          "quote": "第一笔订单由客户带来。下一笔，或许就由 MAKEBOOK 促成。"
+        },
+        {
+          "id": "team",
+          "nav": "团队与进展",
+          "title": "怎样知道这条路走通了？",
+          "paragraphs": [
+            "MAKEBOOK 成立于 2026 年 7 月。Alan Yang 是创始人兼 CEO，Lele Li 是 COO。我是谢佳辰，担任 CTO，负责平台和智能合约开发。团队在 AdventureX 2026 杭州站获得 Injective 区块链 × AI 创新赛道一等奖，目前由 Ninja Labs 孵化。",
+            "眼下，第二家平台换了仓库和验收规则，接入工作还能复用多少？等办公 Agent 接手，它能否沿用同一笔订单，把余下的账算清楚？更远一点，有多少对原本互不相识的买卖双方，通过 MAKEBOOK 做成了第一笔生意？",
+            "你的个人 Agent 记得那碗面要少放辣。面馆的 Agent 也该记得，那家工厂到底有没有赶在开业前补齐最后的 100 只餐盒。"
           ]
         }
       ],
       "round": "MAKEBOOK 正在寻求天使轮融资",
-      "ask": "这一轮希望找到熟悉跨境贸易、支付基础设施或 Agent 商业化的投资人。最值得一起讨论的是，哪些场景能最快验证客户愿意持续付费，以及第二家平台能复用多少接入工作。也欢迎正在处理分批验收和结算的团队带着实际问题来聊。",
-      "cta": "联系谢佳辰",
+      "ask": "欢迎做跨境采购、企业支付或办公 Agent 的团队，带一笔难对清的分批订单来聊。也希望认识关注贸易和 AI 的天使投资人，一起讨论怎样让更多企业接入，以及怎样让一次可靠的交付带来下一笔订单。",
+      "cta": "聊聊 MAKEBOOK",
       "resources": "进一步了解",
       "links": [
         [
@@ -96,78 +125,107 @@
       ]
     },
     "en": {
-      "title": "An AI agent can pay. Who checks delivery?",
-      "metaTitle": "MAKEBOOK for AI agents | Who checks delivery? · Jiachen Xie",
-      "description": "MAKEBOOK CTO Jiachen Xie explains how platforms and AI agents verify fulfilment in cross-border trade, how settlement with real funds has begun and why the team is raising an angel round.",
-      "lead": "A receipt tells you where the money went. To work out what the seller has earned, you need the contract, the delivery records and a history of payments. MAKEBOOK brings those records together.",
+      "title": "What Happens When Both Sides of a Trade Are AI Agents?",
+      "metaTitle": "What Happens When Both Sides of a Trade Are AI Agents? | MAKEBOOK · Jiachen Xie",
+      "description": "From a Bites lunch order to 20,000 takeaway boxes, MAKEBOOK CTO Jiachen Xie explains how a cross-border trade network for businesses and AI agents could grow from fulfilment and settlement.",
+      "lead": "“Same place as yesterday. Go easy on the chilli.” Your personal agent can order a bowl of noodles. Who orders the 20,000 takeaway boxes the restaurant needs?",
       "author": "Jiachen Xie · Caesar",
       "eyebrow": "FIELD NOTES",
       "sections": [
         {
           "id": "problem",
-          "nav": "Why now",
-          "title": "A carrier’s signature leaves a question for finance",
+          "nav": "Two orders",
+          "title": "One lunch, two orders",
           "paragraphs": [
-            "Imagine a shipment crossing a border. The carrier marks it delivered. The warehouse flags part of the shipment for another inspection. Procurement points out that the contract allows partial settlement. Finance paid a deposit last week.",
-            "All four statements can be true. How much does the supplier get today? How much has to wait? Someone has to reconcile the contract, warehouse receipts, inspection records and bank transfers to find out.",
-            "Give an AI agent responsibility for procurement and the gaps become obvious. A colleague can make sense of “pay for the part that passed.” Software needs to know who can confirm receipt, which records count, what is already in transit and when to ask a person."
+            "In the US, diners can already order through Bites in ChatGPT. They get the same menu prices as in the restaurant. The order goes straight into the restaurant’s existing point-of-sale system. The kitchen gets its usual ticket.",
+            "The order that interests me is the next one. This time the restaurant is the buyer.",
+            "Imagine a noodle shop opening a new branch. Its office agent works out how many boxes it needs and asks three overseas factories for quotes. One offers the lowest price. Another can ship half the order in time for opening day. The restaurant picks the second. The factory’s sales agent checks the schedule and the two sides agree on 20,000 printed boxes in two batches.",
+            "The chat ends here. The trade has barely started."
           ],
-          "quote": "A payment can take seconds. Fulfilment can span several shipments and several systems."
+          "references": [
+            [
+              "Bites",
+              "https://withbites.com/"
+            ],
+            [
+              "existing point-of-sale system",
+              "https://withbites.com/pos-partners"
+            ]
+          ]
         },
         {
           "id": "product",
-          "nav": "The product",
-          "title": "Trace a settlement decision back to the evidence",
+          "nav": "Today’s orders",
+          "title": "Why should 400 boxes hold up payment for 10,000?",
           "paragraphs": [
-            "MAKEBOOK builds trade fulfilment and settlement infrastructure for platforms, payment teams and AI agents. Through an API, a platform records the agreed terms and names the sources it will accept. MAKEBOOK keeps a version history and returns a signed decision. The platform can verify the signature and inspect the terms and evidence behind each revision.",
-            "In cross-border procurement, a carrier confirms delivery, a warehouse counts what arrived and an inspection record identifies what passed. Where the contract allows partial settlement, finance can reconcile accepted goods while disputed items wait for review. The company can keep its existing payment channels and approval process.",
-            "For services, the parties can agree on deliverables, deadlines, an objection period and a reviewer before work begins. When funds are locked, the agreed conditions govern release or refund. A dispute keeps the funds locked until the designated reviewer decides."
+            "Back to the present. Two people could make that deal over the phone today. They would face the same question when the first shipment arrived.",
+            "Take our hypothetical order. The warehouse counts all 10,000 boxes in the first batch. Quality control accepts 9,600. The logo on the other 400 looks too pale. The factory says the colour is within tolerance.",
+            "Each box costs HK$1. The agreement allows partial settlement and credits HK$2,000 of the advance against the first batch. Finance can submit HK$7,600 for approval. The factory can get paid for the accepted boxes while the two sides review the remaining 400.",
+            "MAKEBOOK is building a cross-border trade network for businesses and their AI agents. We start by helping buyers and suppliers check deliveries and settle each order on the terms they agreed.",
+            "A procurement platform can connect existing orders, acceptance records and payment receipts through an API. MAKEBOOK checks them against the contract. Buyers can see how much is due. Suppliers can see which part is still waiting for approval and whose sign-off they need. Both can trace the decision back to the evidence.",
+            "MAKEBOOK has started settling transactions with real funds. Purchasing, warehouse and finance teams can use it today without deploying an AI agent."
           ]
         },
         {
           "id": "agent",
-          "nav": "Agent permissions",
-          "title": "When should an agent stop?",
+          "nav": "The handover",
+          "title": "An agent’s first job may be half finished",
           "paragraphs": [
-            "Suppose a supplier emails a purchasing agent to say that a second inspection passed. The contract names the buyer’s warehouse as the source of that evidence. The agent should request the missing warehouse record. Confidence in the email tells us nothing about who has authority to sign off.",
-            "An agent can use MCP to open and track transactions and check for missing evidence. Proposing terms, confirming delivery and authorizing payment are separate permissions. Companies can delegate tracking and reconciliation while keeping payment approval in their existing systems."
+            "In a few months, some companies may start delegating routine order tracking to an office agent. On its first day, it may inherit an order that someone has already paid part of.",
+            "Back at the noodle shop, the HK$7,600 payment has cleared. The next day, the reviewer accepts another 300 boxes. The warehouse sends the revised receipt twice. How much more should finance pay?",
+            "Just HK$300. Accepted goods now total HK$9,900. Deduct the HK$2,000 advance and the HK$7,600 already paid. The duplicate receipt counts once. The factory still owes a reprint of the last 100 boxes.",
+            "With Bites, the kitchen keeps its point-of-sale system. The equivalent in procurement is letting the agent pick up the buyer’s existing order number.",
+            "Agents can already open and track service orders in MAKEBOOK through MCP. Here is what we want for procurement. Once a platform connects its warehouse and payment systems, an agent with read access should see the same terms, evidence and payments as the buyer. Switching models should never mean reconnecting a warehouse. The company decides who can accept a delivery and who can approve a payment."
           ],
-          "quote": "Permission to negotiate a price and permission to pay it are two separate decisions."
+          "quote": "When a company hands purchasing to an agent, the easiest choice is to give it access to the system the team already uses."
         },
         {
           "id": "engineering",
-          "nav": "Engineering",
-          "title": "Why would a platform buy this instead of building it?",
+          "nav": "Why fulfilment",
+          "title": "A hundred factories can quote. Which can deliver?",
           "paragraphs": [
-            "For a single delivery with one sign-off and one payment, a simple rule may be enough. The harder cases arrive the next day. A warehouse corrects yesterday’s count. A bank confirmation comes in late. The carrier sends the same delivery event twice.",
-            "Finance needs two answers. Why was yesterday’s payment approved based on the evidence available then? And how much can be paid now, after the correction? Overwriting the old record loses the first answer. Adding up every new event can count the same delivery twice.",
-            "This is where the engineering matters. Each correction needs a trail back to the original record. Repeated events should count once. Transfers in flight need their own accounting. Making those checks reusable across platforms is the case for buying the service."
+            "If a purchasing agent can get a hundred quotes before lunch, prices are easy to come by. A more valuable question is which factory promising Friday delivery can put the boxes in the kitchen before the doors open.",
+            "A carrier can confirm delivery, the warehouse can count boxes and an inspector can sign off on colour. Records arrive late, get corrected or turn up twice. MAKEBOOK keeps the terms and evidence behind each decision. Finance can check both yesterday’s HK$7,600 payment and the additional HK$300 due today.",
+            "This is how I picture agent-to-agent trade. Each party can delegate quotes, negotiations and follow-up to its own agent. The manager gets called back for a decision that needs judgement. “Would you accept the lighter logo if a reprint meant missing opening day?”"
           ]
         },
         {
           "id": "business",
-          "nav": "Who pays",
-          "title": "Start with teams that reconcile partial deliveries every week",
+          "nav": "First customers",
+          "title": "Start with people who already trade",
           "paragraphs": [
-            "The first customers we want to work with are cross-border platforms that receive goods in batches and payment teams that handle settlement for several merchants. They already have payment tools. Each revision to a delivery record still forces someone to recalculate what is due and what has already been paid.",
-            "A team can start with redacted historical records. Compare MAKEBOOK’s decision with what finance decided using only the evidence available at the time. Once the differences make sense, run both processes in parallel on one trade route. Finance keeps its usual approval process.",
-            "The proposed model is a subscription with a per-order fee above the included volume. Several deliveries, corrections or reviews still count as one order. Two useful measures of value are the number of manual checks per transaction and the time between acceptance and financial approval."
+            "The first customers we want to serve are cross-border procurement platforms with recurring split shipments and settlement teams reconciling payments for multiple merchants. They already have buyers and suppliers. They can test the value of MAKEBOOK on orders they have already closed.",
+            "Start with one trade route. Replay a set of anonymised orders using the evidence available at each point in time. Work through every difference with finance. Then run alongside the current process on new orders, leaving payment approval with the customer.",
+            "We plan to charge a subscription with a per-transaction fee above the included volume. An order counts once, even if the evidence changes several times. Two measures should tell us whether the service is worth renewing. How many manual checks does each order need? How long does it take from warehouse acceptance to finance sign-off?"
           ]
         },
         {
-          "id": "team",
-          "nav": "Progress and team",
-          "title": "Settlement with real funds has begun",
+          "id": "network",
+          "nav": "The next customer",
+          "title": "“Same as last time. Get the colour right this time.”",
           "paragraphs": [
-            "MAKEBOOK has started settling transactions with real funds. The next questions are whether a second company can integrate using the same API and configurable rules, and whether finance can independently verify decisions after corrections, partial deliveries and disputes.",
-            "Founded in July 2026, MAKEBOOK is led by founder and CEO Alan Yang, CTO Jiachen Xie (Caesar) and COO Lele Li. As CTO, I lead platform and smart contract development. My work centers on how rules run, how evidence can be traced and which decisions belong with people.",
-            "MAKEBOOK won the Injective Blockchain × AI Innovation Track at AdventureX 2026 in Hangzhou. Ninja Labs is incubating the team."
+            "A month later, the restaurant needs more boxes. If the first order contains the approved colour sample, the reviewer’s decision and the outcome of the reprint, the purchasing agent could attach the sample to a fresh request for a quote and go back to the same factory.",
+            "This time, the factory is fully booked.",
+            "Here’s where it gets interesting. With the buyer’s permission, the agent could send that request to other factories. One has never supplied the restaurant, but can share verifiable records of similar print jobs delivered on equally tight deadlines. The restaurant gets a reason to take a chance on a new supplier. The factory gets a chance to win a new customer on the strength of work it has already done.",
+            "Sharing records across platforms would require explicit permission from the parties involved. Customer lists and negotiated prices should stay in the original systems.",
+            "If buyers around the world can use those records to choose suppliers, and factories can bring them to win new work, MAKEBOOK could become a place for their agents to find each other, agree on terms and see the next order through."
+          ],
+          "quote": "Customers bring their first order to MAKEBOOK. One day, MAKEBOOK could bring them their next one."
+        },
+        {
+          "id": "team",
+          "nav": "Team and progress",
+          "title": "How will we know it’s working?",
+          "paragraphs": [
+            "MAKEBOOK started in July 2026. Alan Yang is our founder and CEO. Lele Li is our COO. I’m Jiachen Xie, CTO, responsible for the platform and smart contracts. The team won the Injective Blockchain × AI Innovation Track at AdventureX 2026 in Hangzhou and is incubated by Ninja Labs.",
+            "The next test is a second platform with a different warehouse and different acceptance rules. How much can it reuse? When an agent takes over an open order, can it reconcile the balance using the same records? Further out, the number to watch will be how many pairs of buyers and suppliers complete their first trade together through MAKEBOOK.",
+            "Your personal agent remembers how much chilli you like. The restaurant’s agent should remember whether that factory reprinted the last 100 boxes in time for opening day."
           ]
         }
       ],
       "round": "MAKEBOOK is raising an angel round",
-      "ask": "We’re looking for investors who know cross-border trade, payments infrastructure or AI commerce. Two questions we’d love to discuss are where we can validate recurring demand first and how much of the first integration a second platform could reuse. We also welcome conversations with teams reconciling partial deliveries today.",
-      "cta": "Contact Jiachen",
+      "ask": "If you work in procurement, payments or workplace AI, bring us a split shipment that was particularly hard to reconcile. We’d also like to meet investors interested in global trade and agentic commerce to discuss how a reliable delivery could earn a supplier its next order.",
+      "cta": "Talk about MAKEBOOK",
       "resources": "Further reading",
       "links": [
         [

@@ -7,7 +7,7 @@
 .post-cover img{width:100%;max-width:470px;justify-self:end}
 .post-kicker{display:flex;align-items:center;gap:16px;font-size:clamp(.85rem,1.3vw,1.14rem);color:var(--lime);letter-spacing:.08em}
 .post-kicker span{font-size:1.6em}
-.post-cover h1{font:800 clamp(2.6rem,4.5vw,4.8rem)/1.06 var(--display);letter-spacing:-.052em;margin:25px 0 34px;text-wrap:balance}
+.post-cover h1{font:800 clamp(2.35rem,3.95vw,4.1rem)/1.08 var(--display);letter-spacing:-.04em;margin:25px 0 34px;text-wrap:balance}
 :lang(zh) .post-cover h1{font-family:var(--body);font-size:clamp(2.65rem,5.5vw,5.8rem);letter-spacing:-.035em;line-height:1.18}
 .byline{display:flex;gap:8px 20px;align-items:baseline;flex-wrap:wrap;font-size:.91rem}
 .byline a{text-decoration:underline;text-underline-offset:4px}
@@ -20,7 +20,9 @@
 .post-body .post-lead{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.54;letter-spacing:-.02em}
 .post-body section{margin-top:48px;padding-top:36px;border-top:1px solid var(--line);scroll-margin-top:18px}
 .post-body h2{font:700 clamp(1.6rem,2.38vw,2.3rem)/1.27 var(--body);letter-spacing:-.025em;text-wrap:pretty}
-.post-body section p{margin-top:1.18em}
+.post-body section p{margin-top:1.18em;text-wrap:pretty}
+.post-body section p a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:1px}
+.post-body section p a:hover{text-decoration-thickness:2px}
 .post-body blockquote{margin:35px 0 0;padding:2px 0 2px 24px;font-size:1.3em;line-height:1.5;border-left:5px solid var(--pink);color:var(--blue)}
 .post-body .post-round{padding:clamp(24px,4vw,44px);background:#f9bde4;border:0;border-radius:20px}
 .post-round a{margin-top:24px}
@@ -29,7 +31,7 @@
 footer.post-nav{border-top:1px solid var(--line);padding-block:30px}
 @media(max-width:980px){
  .post-cover .wrap{grid-template-columns:minmax(0,1.5fr) minmax(190px,1fr)}
- .post-cover h1{font-size:clamp(2rem,4.3vw,2.8rem)}
+ .post-cover h1{font-size:clamp(1.9rem,3.8vw,2.6rem)}
  .post-content{display:block;max-width:720px}
  .post-index{position:static;display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 20px;margin-bottom:28px}
  .post-index p{width:100%}
@@ -40,7 +42,7 @@ footer.post-nav{border-top:1px solid var(--line);padding-block:30px}
  .post-nav img{width:96px}
  .post-cover .wrap{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0;padding-block:24px 32px}
  .post-cover img{width:48%;margin:0 auto 10px}
- .post-cover h1{font-size:clamp(1.72rem,7vw,2.55rem);margin:15px 0 24px}
+ .post-cover h1{font-size:clamp(1.48rem,6.5vw,2.55rem);margin:15px 0 24px}
  :lang(zh) .post-cover h1{font-size:clamp(2rem,9.5vw,3.1rem)}
  .byline{font-size:.82rem;gap:6px 12px}
  .post-index{font-size:.86rem}

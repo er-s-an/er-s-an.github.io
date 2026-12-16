@@ -87,7 +87,7 @@
     add(byId('makebook'), 'MAKEBOOK', label('Venture', '创业项目'), 'angel round 天使轮 融资');
     add(byId('contact'), label('Get in touch', '联系我'), label('Contact', '联系'), 'email 邮件 angel round 天使轮 融资');
     const essay = byId('makebook-essay');
-    add(essay, heading(essay), label('Writing', '文章'), 'MAKEBOOK blog 博客 BP 天使轮 融资 履约 结算 人工智能', essay.querySelector('a').href);
+    add(essay, heading(essay), label('Writing', '文章'), 'MAKEBOOK blog 博客 BP 天使轮 融资 履约 结算 人工智能 跨境贸易 个人 Agent 办公 Agent Agent Trading Agentic Commerce Bites 供应商', essay.querySelector('a').href);
     for (const article of articles) add(article, heading(article), label('Writing', '文章'), 'writing 文章');
     const research = document.querySelector('[data-i18n="research.profile"] a');
     add(research, research.textContent.replace('↗','').trim(), label('Portfolio', '作品集'), 'Agent evaluation 研究工程', research.href);

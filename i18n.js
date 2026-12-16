@@ -214,8 +214,8 @@ const chineseCopy = {
   "makebook.mechanism": "采购按批次核对实收数量和质检结果，服务按里程碑核对交付。每次判断都能追溯到双方确认的条款和对应凭证。",
   "makebook.memoLink": "<a class=\"text-link\" href=\"/zh/blog/makebook/\">为什么做 MAKEBOOK <span aria-hidden=\"true\">→</span></a>",
   "journal.label": "创业笔记 · MAKEBOOK",
-  "journal.link": "<a href=\"/zh/blog/makebook/\">AI Agent 会付款，谁来验收？ <span aria-hidden=\"true\">→</span></a>",
-  "journal.dek": "从跨境采购到服务交易，讲讲 MAKEBOOK 怎么核验交付、谁会付费，以及天使轮要验证什么。"
+  "journal.link": "<a href=\"/zh/blog/makebook/\">如果未来的买家和卖家都是 AI <span aria-hidden=\"true\">→</span></a>",
+  "journal.dek": "一份外卖背后，还有一笔两万个餐盒的跨境订单。今天，买卖双方怎样按批结算？明天，办公 Agent 又能怎样接着做？"
 };
 
 const sourceEnglish = JSON.parse(document.querySelector('#english-copy')?.textContent || '{}');
