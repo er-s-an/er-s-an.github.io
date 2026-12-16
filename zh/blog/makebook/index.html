@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent 会付款，谁来验收？MAKEBOOK 的交易履约与结算｜谢佳辰</title>
+  <meta name="description" content="MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。">
+  <meta name="author" content="谢佳辰 Caesar">
+  <link rel="canonical" href="https://er-s-an.github.io/zh/blog/makebook/">
+  <link rel="alternate" hreflang="en" href="https://er-s-an.github.io/en/blog/makebook/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://er-s-an.github.io/zh/blog/makebook/">
+  <link rel="alternate" hreflang="x-default" href="https://er-s-an.github.io/en/blog/makebook/">
+  <link rel="alternate" type="application/rss+xml" title="Caesar · 文章与随笔" href="/writing.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI Agent 会付款，谁来验收？ · MAKEBOOK">
+  <meta property="og:url" content="https://er-s-an.github.io/zh/blog/makebook/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:description" content="MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。">
+  <meta property="og:image" content="https://er-s-an.github.io/assets/makebook-zh.png">
+  <meta property="og:image:alt" content="MAKEBOOK · AI Agent 会付款，谁来验收？">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-16T00:00:00+08:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Aiyakale">
+  <meta name="theme-color" content="#2143ed">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://er-s-an.github.io/zh/blog/makebook/#article", "url": "https://er-s-an.github.io/zh/blog/makebook/", "mainEntityOfPage": "https://er-s-an.github.io/zh/blog/makebook/", "inLanguage": "zh-Hans", "headline": "AI Agent 会付款，谁来验收？", "description": "MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。", "datePublished": "2026-12-16T00:00:00+08:00", "image": "https://er-s-an.github.io/assets/makebook-zh.png", "author": {"@type": "Person", "@id": "https://er-s-an.github.io/#person", "name": "谢佳辰 Caesar", "url": "https://er-s-an.github.io/zh/", "jobTitle": "CTO", "worksFor": {"@type": "Organization", "name": "MAKEBOOK", "url": "https://makebook.xyz", "@id": "https://makebook.xyz/#organization", "alternateName": "MakeBook", "sameAs": ["https://x.com/MakeBookHQ"]}}, "about": {"@type": "Organization", "name": "MAKEBOOK", "url": "https://makebook.xyz", "@id": "https://makebook.xyz/#organization", "alternateName": "MakeBook", "sameAs": ["https://x.com/MakeBookHQ"]}}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=studio-7">
+  <link rel="stylesheet" href="/post.css?v=1">
+</head>
+<body class="post-page" id="top">
+  <header class="post-nav wrap">
+    <a href="/zh/" aria-label="谢佳辰的个人主页"><img width="1400" height="445" src="/assets/caesar-signature.webp" alt="Caesar"></a>
+    <a href="/zh/#writing">← 全部文章</a>
+    <a lang="en" href="/en/blog/makebook/">English</a>
+  </header>
+  <main>
+    <article>
+      <header class="post-cover">
+        <div class="wrap">
+          <div>
+            <p class="post-kicker">MAKEBOOK <span>✳</span> 创业笔记</p>
+            <h1>AI Agent 会付款，<br>谁来验收？</h1>
+            <div class="byline"><a rel="author" href="/zh/#about">谢佳辰 Caesar</a><span>CTO, MAKEBOOK</span><time datetime="2026-12-16T00:00:00+08:00">2026.12.16</time></div>
+          </div>
+          <img width="480" height="420" alt="" src="/assets/fulfilment.svg">
+        </div>
+      </header>
+      <div class="post-content wrap">
+        <nav aria-label="本文目录" class="post-index">
+          <p class="eyebrow">本文目录</p>
+          <a href="#problem">为什么是现在</a>
+          <a href="#product">产品怎么做</a>
+          <a href="#agent">Agent 的权限</a>
+          <a href="#engineering">工程难点</a>
+          <a href="#business">谁会付费</a>
+          <a href="#team">进展与团队</a>
+          <a href="#round">天使轮融资</a>
+        </nav>
+        <div class="post-body">
+          <p class="post-lead">支付回执记录了钱去了哪里。MAKEBOOK 把合同条款、交付凭证和已付款项放在一起核对，帮助平台和 AI Agent 判断该付多少、何时付。</p>
+          <section id="problem"><h2>一张签收单，回答不了财务的问题</h2>
+            <p>设想一家做跨境采购的公司。物流显示货已签收，仓库发现部分货物需要复检。采购说合同允许分批结算，财务提醒大家，上周已经付过一笔定金。</p>
+            <p>供应商现在能拿到多少钱？哪一部分要再等等？财务得把合同、入库单、质检记录和银行回单摊在一起，才能给出答案。</p>
+            <p>把采购交给 AI Agent，这道题就变得更具体了。人能听懂“先付没问题的那部分”。要让软件照做，得先讲清楚谁有权确认收货、哪份记录有效、哪些款项已经在途，以及什么时候必须停下来找人。</p>
+            <blockquote>付款可以在几秒内完成。履约却常常分成几批，跨过好几个系统。</blockquote>
+          </section>
+          <section id="product"><h2>让每个结算结果都能回到原始凭证</h2>
+            <p>MAKEBOOK 为交易平台、支付团队和 AI Agent 提供交易履约与结算基础设施。接入方通过 API 提交双方确认的条款，指定哪些来源可以提供证据。系统保留规则与证据的版本，返回可验签的判定。接入方可以查清这次判定采用了哪份约定、哪些凭证，以及结论为什么发生变化。</p>
+            <p>跨境采购里，承运人能证明包裹送达，仓库能确认实收数量，质检记录能说明哪些货物合格。如果合同允许分批结算，已经验收的部分可以先对账，有争议的部分留给复核。企业仍能沿用原来的付款渠道和审批流程。</p>
+            <p>服务交易的证据又不一样。双方可以在开工前约定交付物、期限、异议期和复核人。采用锁款结算时，满足约定后放款，符合退款条件时退款。遇到争议，资金继续锁定，等待约定的复核人处理。</p>
+          </section>
+          <section id="agent"><h2>能谈条件的 Agent，也得知道何时停手</h2>
+            <p>假设一个采购 Agent 收到供应商的邮件，说复检已经通过。合同约定的证据来源却是买方仓库。下一步应该是向仓库补取记录。即使邮件写得再肯定，也不能替代仓库验收。</p>
+            <p>通过 MCP，Agent 能创建和跟踪交易，查询还缺什么材料。提交条款、确认交付和授权付款各有自己的权限边界。企业可以先把追踪与核对交给软件，把付款决定留在原有流程里。</p>
+            <blockquote>授权 Agent 谈价格，和授权它把钱付出去，是两个决定。</blockquote>
+          </section>
+          <section id="engineering"><h2>平台自己写几条规则，够用吗？</h2>
+            <p>如果每次都是整批交货、一次验收、一次付清，平台自己写个判断就够了。复杂性出现在第二天。仓库更正了昨天的实收数量，银行回单晚到了一小时，物流系统又把同一次签收推送了两遍。</p>
+            <p>财务需要同时回答两个问题。按昨天掌握的材料，当时为什么批准付款？按今天更正的记录，现在还有多少可以付？直接覆盖旧数据会丢掉第一个答案，把所有记录相加又可能重复付款。</p>
+            <p>这就是 MAKEBOOK 值得反复打磨的地方。每次更正都要能追溯到原记录，重发的凭证只能算一次，在途款项也要单独核对。能把这套处理方法复用到下一家平台，客户才有理由接入一套现成的服务。</p>
+          </section>
+          <section id="business"><h2>先从反复核对尾款的团队做起</h2>
+            <p>最想合作的是有持续采购量、经常分批交货的跨境平台，以及替多家商户处理结算的团队。它们已经有支付工具，难的是每次凭证更新后，都要重新算出哪部分可以付、哪部分已经付过。</p>
+            <p>接入可以从一份脱敏的历史记录开始。把当时能看到的凭证交给 MAKEBOOK，再和财务当时的决定逐项比较。差异解释清楚后，选一条业务线路并行运行，企业照常审批付款。</p>
+            <p>商业模式计划采用企业订阅加超额按单计费。同一笔交易分批验收、补交凭证或反复复核，只计算一次用量。客户愿不愿意持续付费，要看每笔交易少了几次人工核对、从验收到财务确认缩短了多久。</p>
+          </section>
+          <section id="team"><h2>已经开始用真实资金结算</h2>
+            <p>MAKEBOOK 已开始使用真实资金进行交易结算。接下来要验证两件事。新企业接入时，能否只配置规则就复用同一套接口？遇到凭证更正、分批交付和争议时，财务能否独立复核每次判断？</p>
+            <p>MAKEBOOK 成立于 2026 年 7 月。团队由创始人兼 CEO Alan Yang、CTO 谢佳辰（Caesar Xie）和 COO Lele Li 组成。作为 CTO，我负责平台与智能合约开发，尤其关注规则怎么执行、证据怎么追溯，以及哪些决定必须留给人。</p>
+            <p>项目获得 AdventureX 2026 杭州站 Injective 区块链 × AI 创新赛道一等奖，目前由 Ninja Labs 孵化。</p>
+          </section>
+          <section id="round" class="post-round">
+            <h2>MAKEBOOK 正在寻求天使轮融资</h2>
+            <p>这一轮希望找到熟悉跨境贸易、支付基础设施或 Agent 商业化的投资人。最值得一起讨论的是，哪些场景能最快验证客户愿意持续付费，以及第二家平台能复用多少接入工作。也欢迎正在处理分批验收和结算的团队带着实际问题来聊。</p>
+            <a class="button button-dark" href="mailto:3137612974@qq.com?subject=MAKEBOOK%20angel%20round">联系谢佳辰 ↗</a>
+          </section>
+          <aside class="post-links" aria-label="进一步了解">
+            <p class="eyebrow">进一步了解</p>
+            <a href="https://makebook.xyz/zh/">产品官网 ↗</a>
+            <a href="https://makebook.xyz/zh/how-we-check/">履约核验机制 ↗</a>
+            <a href="https://makebook.xyz/docs/">开发文档 ↗</a>
+            <a href="https://makebook.xyz/agents/">Agent 接入 ↗</a>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-nav wrap"><a href="/zh/#makebook">← 返回项目介绍</a><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>

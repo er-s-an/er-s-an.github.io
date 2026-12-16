@@ -4,6 +4,9 @@ import copy
 import html
 import json
 import re
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -201,7 +204,109 @@ def render_case_studies():
     return generated
 
 
-PUBLIC_PAGES += tuple(render_case_studies())
+POSTS = json.loads((ROOT / "blog-posts.json").read_text())
+
+
+def render_posts():
+    organization = schema["mainEntity"]["worksFor"]
+    template = (ROOT / "post-template.html").read_text()
+    generated = []
+    for post in POSTS:
+        slug = post["slug"]
+        published = datetime.fromisoformat(post["date"]).replace(tzinfo=timezone(timedelta(hours=8)))
+        for code in ("en", "zh"):
+            cn = code == "zh"
+            data = post[code]
+            path = f"{code}/blog/{slug}"
+            url = f"{BASE}/{path}/"
+            image = f"{BASE}/assets/{slug}-{code}.png"
+            lang = "zh-Hans" if cn else "en"
+            post_schema = {
+                "@context": "https://schema.org", "@type": "BlogPosting",
+                "@id": url + "#article", "url": url, "mainEntityOfPage": url,
+                "inLanguage": lang, "headline": data["title"], "description": data["description"],
+                "datePublished": published.isoformat(), "image": image,
+                "author": {"@type": "Person", "@id": BASE + "/#person", "name": data["author"],
+                           "url": f"{BASE}/{code}/", "jobTitle": "CTO", "worksFor": organization},
+                "about": organization,
+            }
+            toc, sections = [], []
+            for section in data["sections"]:
+                sid = html.escape(section["id"])
+                toc.append(f'<a href="#{sid}">{html.escape(section["nav"])}</a>')
+                parts = [f'<section id="{sid}"><h2>{html.escape(section["title"])}</h2>']
+                parts.extend(f'<p>{html.escape(p)}</p>' for p in section["paragraphs"])
+                if section.get("quote"):
+                    parts.append(f'<blockquote>{html.escape(section["quote"])}</blockquote>')
+                sections.append("\n            ".join(parts) + "\n          </section>")
+            markup = {
+                "toc": "\n          ".join(toc), "sections": "\n          ".join(sections),
+                "links": "\n            ".join(
+                    f'<a href="{html.escape(href)}">{html.escape(label)} ↗</a>' for label, href in data["links"]),
+                "schema": json.dumps(post_schema, ensure_ascii=False).replace("<", "\\u003c"),
+            }
+            labels = {
+                "lang": lang, "code": code, "slug": slug, "url": url, "image": image,
+                "date": published.isoformat(), "displayDate": published.strftime("%Y.%m.%d"),
+                "english": f"{BASE}/en/blog/{slug}/", "chinese": f"{BASE}/zh/blog/{slug}/",
+                "locale": "zh_CN" if cn else "en_US", "other": "en" if cn else "zh",
+                "switch": "English" if cn else "简体中文", "otherLang": "en" if cn else "zh-Hans",
+                "home": "谢佳辰的个人主页" if cn else "Jiachen Xie’s homepage",
+                "all": "全部文章" if cn else "All writing", "contents": "本文目录" if cn else "In this essay",
+                "funding": "天使轮融资" if cn else "Angel round", "projects": "返回项目介绍" if cn else "Back to the project",
+                "back": "回到顶部" if cn else "Back to top",
+            }
+            labels.update({k: v for k, v in data.items() if isinstance(v, str)})
+            tokens = {k: html.escape(v) for k, v in labels.items()}
+            tokens["headline"] = tokens["title"]
+            if cn:
+                tokens["headline"] = tokens["title"].replace("，", "，<br>", 1)
+            tokens.update(markup)
+            output = re.sub(r'\{\{(\w+)\}\}', lambda match: tokens[match[1]], template)
+            assert "{{" not in output, path
+            target = ROOT / path
+            target.mkdir(parents=True, exist_ok=True)
+            (target / "index.html").write_text(output)
+            generated.append(path)
+    return generated
+
+
+def render_feed():
+    """Use the same source links, dates and Chinese copy as the article archive."""
+    rss = ET.Element("rss", version="2.0")
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "谢佳辰 Caesar · 文章与随笔"
+    ET.SubElement(channel, "link").text = BASE + "/zh/#writing"
+    ET.SubElement(channel, "description").text = "谢佳辰的创业笔记、工程实践与模型评测"
+    ET.SubElement(channel, "language").text = "zh-CN"
+    stories = [(post["date"], post["zh"]["title"], post["zh"]["description"],
+                f'{BASE}/zh/blog/{post["slug"]}/') for post in POSTS]
+    for article in page.records:
+        if article["attrs"].get("class") != "writing-copy":
+            continue
+        content = Page(source[article["inner"]:article["end"]])
+        fields = [record["attrs"] for record in content.records]
+        link = next(a["href"] for a in fields if "href" in a)
+        date = next(a["datetime"] for a in fields if "datetime" in a)
+        keys = [a["data-i18n"] for a in fields if "data-i18n" in a]
+        assert link.startswith("https://"), link
+        title, summary = (chinese[next(key for key in keys if key.endswith(suffix))]
+                          for suffix in (".title", ".description"))
+        stories.append((date, title, summary, link))
+    for date, title, summary, link in sorted(stories, reverse=True):
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = title
+        ET.SubElement(item, "description").text = summary
+        ET.SubElement(item, "link").text = link
+        ET.SubElement(item, "guid").text = link
+        published = datetime.fromisoformat(date).replace(tzinfo=timezone(timedelta(hours=8)))
+        ET.SubElement(item, "pubDate").text = format_datetime(published)
+    ET.indent(rss)
+    ET.ElementTree(rss).write(ROOT / "writing.xml", encoding="utf-8", xml_declaration=True)
+
+
+render_feed()
+PUBLIC_PAGES += tuple(render_case_studies()) + tuple(render_posts())
 
 for language in ("en", "zh"):
     directory = ROOT / language
@@ -220,4 +325,4 @@ for path in PUBLIC_PAGES:
             if value and not target.scheme and target.path:
                 assert target.path.startswith("/"), f"Relative asset would break language pages: {value}"
                 assert (ROOT / target.path.lstrip("/")).exists(), f"Missing local target: {value}"
-print("Generated /en/, /zh/, robots.txt and sitemap.xml; translations, HTML and local links checked.")
+print("Generated bilingual blog, /en/, /zh/, writing.xml, robots.txt and sitemap.xml; translations, HTML and local links checked.")

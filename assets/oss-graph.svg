@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" width="220" height="180">
+  <defs>
+    <radialGradient id="ball" cx=".38" cy=".23" r=".78">
+      <stop stop-color="white"/><stop offset=".2" stop-color="#f2f6ff"/><stop offset=".42" stop-color="#8f9aae"/>
+      <stop offset=".52" stop-color="#e8ecff"/><stop offset=".55" stop-color="#363c57"/><stop offset=".64" stop-color="#0c1026"/>
+      <stop offset=".8" stop-color="#8491b8"/><stop offset=".915" stop-color="#f5faff"/><stop offset="1" stop-color="#515a84"/>
+    </radialGradient>
+    <radialGradient id="blue" cx=".33" cy=".22" r=".82">
+      <stop stop-color="#e4f5ff"/><stop offset=".17" stop-color="#6e9aff"/><stop offset=".37" stop-color="#2345ff"/>
+      <stop offset=".55" stop-color="#001bca"/><stop offset=".73" stop-color="#000c82"/><stop offset=".92" stop-color="#3253fa"/><stop offset="1" stop-color="#9aabff"/>
+    </radialGradient>
+    <radialGradient id="pink" cx=".37" cy=".18" r=".83">
+      <stop stop-color="#fff"/><stop offset=".2" stop-color="#ffccf2"/><stop offset=".6" stop-color="#ff62bf"/>
+      <stop offset=".76" stop-color="#bc368e"/><stop offset="1" stop-color="#ffbdff"/>
+    </radialGradient>
+    <linearGradient id="beam" x2="0" y2="1">
+      <stop stop-color="#69718e"/><stop offset=".22" stop-color="white"/><stop offset=".46" stop-color="#b1bbd1"/>
+      <stop offset=".53" stop-color="#3c4668"/><stop offset=".75" stop-color="#101433"/><stop offset="1" stop-color="#aab5d2"/>
+    </linearGradient>
+    <g id="node">
+      <circle r="30" stroke="#fff" stroke-width=".65"/>
+      <path d="M-25-8Q-16-30 6-26C-5-24-15-20-25-8" fill="#fff"/>
+      <ellipse cx="-11" cy="-16" rx="8" ry="3.8" fill="#fff" transform="rotate(-25 -11 -16)" opacity=".86"/>
+      <path d="M27-4Q30 17 9 26Q24 15 27-4" fill="#fff" opacity=".6"/>
+    </g>
+    <path id="glint" d="M0-17C1-4 3-1 15 0 3 1 1 4 0 17-1 4-3 1-15 0-3-1-1-4 0-17Z"/>
+  </defs>
+  <g fill="url(#beam)">
+    <rect x="0" y="-5" width="95" height="10" transform="translate(78 31) rotate(10)"/>
+    <rect x="0" y="-5" width="83" height="10" transform="translate(171 48) rotate(79)"/>
+    <rect x="0" y="-5" width="88" height="10" transform="translate(78 31) rotate(120)"/>
+    <rect x="0" y="-5" width="84" height="10" transform="translate(38 104) rotate(42)"/>
+    <rect x="0" y="-5" width="94" height="10" transform="translate(99 157) rotate(-18)"/>
+    <rect x="0" y="-8" width="70" height="16" transform="translate(78 31) rotate(59)"/>
+    <rect x="0" y="-8" width="76" height="16" transform="translate(111 88) rotate(-34)"/>
+    <rect x="0" y="-8" width="89" height="16" transform="translate(111 88) rotate(27)"/>
+    <rect x="0" y="-7" width="74" height="14" transform="translate(111 88) rotate(101)"/>
+    <rect x="0" y="-8" width="76" height="16" transform="translate(111 88) rotate(168)"/>
+  </g>
+  <use href="#node" fill="url(#pink)" transform="translate(78 31) scale(.59)"/>
+  <use href="#node" fill="url(#ball)" transform="translate(99 157) scale(.51)"/>
+  <use href="#node" fill="url(#ball)" transform="translate(186 127) scale(.68)"/>
+  <use href="#node" fill="url(#ball)" transform="translate(171 48) scale(.88)"/>
+  <use href="#node" fill="url(#ball)" transform="translate(38 104) scale(.91)"/>
+  <use href="#node" fill="url(#blue)" transform="translate(111 88) scale(1.24)"/>
+  <use href="#glint" x="156" y="28" fill="#fff"/>
+  <use href="#glint" x="86" y="64" fill="#fff"/>
+  <use href="#glint" transform="translate(38 44) scale(.8)" fill="#2143ed"/>
+  <use href="#glint" transform="translate(150 158) scale(.62)" fill="#2143ed"/>
+</svg>

@@ -2,9 +2,11 @@
 
 Personal website at **https://er-s-an.github.io/**.
 
-Caesar, also known as **谢佳辰 / Jiachen Xie**: student entrepreneur, **CTO of [MAKEBOOK](https://makebook.xyz)**, working on AI agents, creative tools and games, and building on Injective.
+Jiachen Xie (Caesar / 谢佳辰) is CTO of [MAKEBOOK](https://makebook.xyz) and leads smart contract and platform engineering. MAKEBOOK is raising an angel round for trade fulfilment and settlement infrastructure for platforms and AI agents.
 
-A Y2K portfolio with liquid chrome, transparent materials, cobalt blue, pink and acid yellow. Plain HTML, CSS and JavaScript, with a Python standard-library script to generate the language pages; no runtime dependencies or third-party requests. A full-screen flowing chrome surface drains down once the first-screen assets are ready, leaving the Caesar signature to dock in the header in about two seconds. The hero melts Tencent, MAKEBOOK, AdventureX and Red Star News into one flowing surface before reforming the next mark in 1.15 seconds. At rest, the marks tilt and float in perspective with moving studio reflections and a beveled edge. The glass card leads with the role or achievement, followed by the employer or project in smaller text. Syne and Space Grotesk are bundled under their SIL Open Font Licenses in `assets/fonts/`.
+The homepage introduces Caesar through his work, articles and a carousel of career highlights. Fundraising details belong in the MAKEBOOK project and the contact section.
+
+The cobalt blue, chrome signature and typography carry through to the bilingual share cards. The brand carousel initializes only when it enters the viewport. Deep links skip the intro, which otherwise plays once per tab when session storage is available. Syne and Space Grotesk are bundled under the SIL Open Font License in `assets/fonts/`.
 
 ## Run locally
 
@@ -21,19 +23,43 @@ Open `http://127.0.0.1:53905`. GitHub Pages publishes the root of `main`.
 node --test check.mjs
 ```
 
-Homepage content lives in `index.html`. Bilingual case-study content lives in `case-studies.json`, rendered through `case-study-template.html`; their images are local files in `assets/case-studies/`. The continuous silhouette and reflective shading use native WebGL2 in `liquid-metal.js`, with the original SVG logos as a fallback. Motion lives in `script.js`: a dismissible intro, manually selectable brand carousel, staggered section reveals and scroll-linked glass reflections. System reduced motion skips the intro and autoplay; the global pause control stops all decorative motion. Scrolling never gets intercepted. Content remains readable without JavaScript. All internships are completed; uncertain end months are not invented. The CV is the public version, without private contact details. Brand source attribution is in `assets/brands/SOURCES.md`.
+Homepage content lives in `index.html`. Bilingual case-study content lives in `case-studies.json`, rendered through `case-study-template.html`. Images are local files in `assets/case-studies/`. The continuous silhouette and reflective shading use native WebGL2 in `liquid-metal.js`, with the original SVG logos as a fallback. `script.js` controls the intro, brand carousel and section transitions. System reduced motion skips the intro and autoplay; the global pause control stops all decorative motion. Scrolling never gets intercepted. Content remains readable without JavaScript. All internships are completed. The November 2026 engineering CV documents an earlier iteration of MAKEBOOK. Brand source attribution is in `assets/brands/SOURCES.md`.
+
+## GitHub stars
+
+When the open-source section approaches the viewport, `github-stars.js` sends a single anonymous GitHub repository search for the repositories named by the stargazer links. It caches a complete set of counts for an hour. Hidden tabs and offscreen sections defer refreshes. Incomplete responses, timeouts and rate limits retain the last complete set and its timestamp. No token or build-time network access is needed.
+
+For a new contribution, use the canonical GitHub repository name in its stargazer URL. Keep the `<data>` value and formatted text in `index.html` as the no-JavaScript fallback. When refreshing that fallback, update all the counts together and date the `oss.snapshot` note in both `index.html` and `i18n.js`. The contributor ranking has its own date and is independent of stars.
+
+## Search and writing
+
+Press Cmd+K or Ctrl+K on the home page or select the search icon. The search uses the page and its translations, including the collapsed open-source projects. Queries stay in the browser. The project contact link opens a draft with the angel round in the subject. The general contact address has no preset subject.
+
+Keep external reviews newest first in `index.html`. Each article needs a stable ID, date, author, original headline, source link and bilingual summary. Update the latest link in the hero and the two hand-authored research pages as appropriate. The generator uses the archive to build `writing.xml` with Chinese summaries. Only run the following extra step for new or changed links. It uses ReportLab and Pillow during authoring. The site and the regular build require neither package.
+
+```sh
+python3 build-locales.py
+python3 prepare-qr.py
+node --test check.mjs
+```
+
+Keep the local QR codes in `assets/qr/` alongside the feed. Scan each new code and check the original URL. Article links and RSS work without JavaScript.
+
+## Project essays
+
+The bilingual MAKEBOOK essay lives in `blog-posts.json`. The build renders both local article URLs using `post-template.html`, including each article’s author, language links and BlogPosting data. Its Chinese entry is included in the RSS feed alongside the three external reviews. Only the external reviews need QR codes. Update the essay date and its homepage date together if the publication date changes. Check the localized share cards and all links from the project, writing and research pages when changing the headline.
 
 ## Languages
 
-English is available at **[/en/](https://er-s-an.github.io/en/)** and Simplified Chinese at **[/zh/](https://er-s-an.github.io/zh/)**. Both pages contain their complete content and metadata in the initial HTML. The header links work without JavaScript; with JavaScript, switching is immediate and preserves the visible section, selected brand and motion setting.
+English is available at **[/en/](https://er-s-an.github.io/en/)** and Simplified Chinese at **[/zh/](https://er-s-an.github.io/zh/)**. Both pages contain their complete content and metadata in the initial HTML. The header links work without JavaScript. With JavaScript, switching is immediate and preserves the visible section, selected brand and motion setting.
 
 The root URL follows the saved or browser language. Explicit language paths take priority over those preferences. Legacy `?lang=en` and `?lang=zh` links still work and normalize to the language path while preserving section anchors and other query parameters. English copy lives in `index.html`; Chinese copy and the small language controller live in `i18n.js`. The public CV is an English PDF.
 
-After editing the homepage or case-study sources, run `python3 build-locales.py` and commit the generated `en/index.html`, `zh/index.html`, `en/work/`, `zh/work/`, `robots.txt` and `sitemap.xml` with the source. The generator checks translation coverage, balanced markup, unresolved template tokens and local links. It embeds the original English strings in the Chinese page so instant switching restores the English markup correctly. Case pages contain their complete content in the initial HTML and need no JavaScript. There are no build dependencies to install.
+After editing the homepage or case-study sources, run `python3 build-locales.py` and include the generated `en/index.html`, `zh/index.html`, `en/work/`, `zh/work/`, `robots.txt` and `sitemap.xml` with the source. The generator checks translation coverage, balanced markup, unresolved template tokens and local links. It embeds the original English strings in the Chinese page so instant switching restores the English markup correctly. Case pages contain their complete content in the initial HTML and need no JavaScript. There are no build dependencies to install.
 
 ## Search metadata
 
-Every public page has a canonical URL, reciprocal `hreflang` links and localized metadata. Homepages and research portfolios use `ProfilePage` and `Person` structured data; case pages include breadcrumbs and software-source metadata. The root is the `x-default` entry and canonicals to English. The sitemap lists ten URLs: `/en/`, `/zh/`, `/en/research-engineering/`, `/zh/research-engineering/`, and both language versions of `/work/section9/`, `/work/kanshan/` and `/work/rag-anything-ingestion/`. Check indexing and search performance in an owner-verified Search Console property.
+Every public page has a canonical URL, reciprocal `hreflang` links and localized metadata. Homepages and research portfolios use `ProfilePage` and `Person` structured data. Case pages include breadcrumbs and software-source metadata. The root is the `x-default` entry and canonicals to English. The twelve sitemap URLs include `/en/`, `/zh/`, `/en/research-engineering/`, `/zh/research-engineering/`, and both language versions of `/blog/makebook/`, `/work/section9/`, `/work/kanshan/` and `/work/rag-anything-ingestion/`. Check indexing and search performance in an owner-verified Search Console property.
 
 ## Metal assets
 

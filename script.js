@@ -12,10 +12,10 @@ const slides = [...document.querySelectorAll('.brand-slide')];
 const brandButtons = [...document.querySelectorAll('.brand-controls button')];
 const scenes = [...document.querySelectorAll('[data-scroll-scene]')];
 const brands = {
-  makebook: ['MAKEBOOK / MAIN VENTURE', 'CTO & builder', 'FULL-STACK PRODUCT & SMART CONTRACTS.'],
-  tencent: ['TENCENT GAMES / LIGHTSPEED · COMPLETED', 'AI Agent Engineering Intern', 'AI AGENTS · LLM RESEARCH · GAME DESIGN.'],
-  advx: ['ADVENTUREX 2026 / MAKEBOOK', 'Web3 Track · 1st place', 'FIRST PLACE, THEN BACK TO BUILDING.'],
-  redstar: ['RED STAR NEWS / COMPLETED', 'AI & New Media Intern', 'DIGITAL HUMANS, AI MEDIA & REAL DEADLINES.']
+  makebook: ['MAKEBOOK / STARTUP', 'CTO & builder', 'TRADE FULFILMENT & SETTLEMENT'],
+  tencent: ['TENCENT GAMES / LIGHTSPEED · 2025–26', 'AI Agent Engineering Intern', 'AI AGENTS · LLM RESEARCH · GAME DESIGN.'],
+  advx: ['ADVENTUREX 2026 / MAKEBOOK', 'Blockchain × AI · 1st place', 'HANGZHOU · TEAM MAKEBOOK'],
+  redstar: ['RED STAR NEWS / SUMMER 2024', 'AI & New Media Intern', 'DIGITAL PRESENTER VIDEOS']
 };
 let paused = false;
 let currentBrand = 0;
@@ -33,7 +33,7 @@ let introFrame;
 let introTimeout;
 let dockAnimation;
 let introDone = false;
-let heroVisible = true;
+let heroVisible = !('IntersectionObserver' in window);
 let interacting = false;
 const stopped = () => paused || reducedMotion.matches;
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -120,7 +120,7 @@ function showBrand(index) {
 }
 
 async function ensureMetal() {
-  if (metal || initializingMetal || stopped()) return;
+  if (metal || initializingMetal || stopped() || document.hidden || !heroVisible) return;
   initializingMetal = true;
   try {
     const sources = slides.map(slide => `/assets/metal/${slide.dataset.brand}.png`);
@@ -152,78 +152,6 @@ function queueScroll() {
   if (!stopped() && !scrollFrame) scrollFrame = requestAnimationFrame(updateScroll);
 }
 
-function initializeContributionDeck() {
-  const deck = document.querySelector('.more-contributions');
-  if (!deck) return;
-  const trigger = deck.querySelector('summary');
-  const face = trigger.querySelector('.deck-face');
-  const tray = deck.querySelector('.contribution-tray');
-  if (!tray.animate) return;
-  const cards = [...tray.querySelectorAll('.contribution')];
-  let animations = [];
-
-  function settle() {
-    animations.forEach(animation => animation.cancel());
-    animations = [];
-    deck.classList.remove('dealing');
-  }
-
-  trigger.addEventListener('click', event => {
-    if (deck.open) { settle(); return; }
-    if (stopped()) return;
-    event.preventDefault();
-    deck.open = true;
-
-    const origin = trigger.getBoundingClientRect();
-    const trayBounds = tray.getBoundingClientRect();
-    const destinations = cards.map(card => card.getBoundingClientRect());
-    const lead = 130;
-    const interval = 240;
-    const travel = 460;
-    const duration = lead + (cards.length - 1) * interval + travel;
-    const ease = 'cubic-bezier(.22,.72,.26,1)';
-    const heightFrames = [{ height: '0px', offset: 0, easing: ease }];
-    let reservedHeight = 0;
-    // Make room for each row before its first card leaves the deck.
-    destinations.forEach((target, index) => {
-      if (index > 0 && target.top === destinations[index - 1].top) return;
-      const rowStart = index * interval;
-      if (rowStart > 0) heightFrames.push({ height: `${reservedHeight}px`, offset: rowStart / duration, easing: ease });
-      reservedHeight = target.bottom - trayBounds.top;
-      heightFrames.push({ height: `${reservedHeight}px`, offset: (rowStart + lead) / duration });
-    });
-    heightFrames.push({ height: `${trayBounds.height}px`, offset: 1 });
-
-    deck.classList.add('dealing');
-    const opening = tray.animate(heightFrames, { duration, fill: 'both' });
-    const lift = face.animate([
-      { transform: 'none' },
-      { transform: 'translateY(3px) scale(.988)', offset: .25 },
-      { transform: 'translateY(-4px)', offset: .65 },
-      { transform: 'none' }
-    ], { duration: 290, easing: 'ease-in-out' });
-    const dealtCards = cards.map((card, index) => {
-      const target = destinations[index];
-      const x = origin.left + origin.width / 2 - target.left - target.width / 2;
-      const y = origin.bottom - target.top - 32;
-      const angle = index % 2 ? 8 : -8;
-      return card.animate([
-        { transform: `translate(${x}px,${y}px) rotate(${angle}deg) scale(.76)`, opacity: 0 },
-        { transform: `translate(${x * .6}px,${y * .64}px) rotate(${angle * .65}deg) scale(.86)`, opacity: 1, offset: .27 },
-        { transform: `translateY(-6px) rotate(${-angle * .12}deg)`, opacity: 1, offset: .82 },
-        { transform: 'none', opacity: 1 }
-      ], { duration: travel, delay: lead + index * interval, easing: 'cubic-bezier(.24,.62,.32,1)', fill: 'both' });
-    });
-    const sequence = [opening, lift, ...dealtCards];
-    animations = sequence;
-    opening.onfinish = () => { if (animations === sequence) settle(); };
-  });
-
-  deck.addEventListener('toggle', () => { if (!deck.open) settle(); });
-  tray.addEventListener('focusin', settle);
-  return settle;
-}
-
 function syncMotion() {
   const off = stopped();
   root.classList.toggle('motion-paused', off);
@@ -234,7 +162,6 @@ function syncMotion() {
   motionButton.querySelector('.motion-label').textContent = off ? translate('motion.off', 'MOTION OFF') : translate('motion.on', 'MOTION ON');
   motionButton.querySelector('.motion-symbol').textContent = off ? '▷' : 'Ⅱ';
   if (off) {
-    settleContributionDeck?.();
     finishIntro();
     settleMorph();
     cancelAnimationFrame(metalFrame);
@@ -249,7 +176,11 @@ function syncMotion() {
 }
 
 async function startIntro() {
-  if (stopped() || scrollY > 100 || (location.hash && location.hash !== '#top')) { finishIntro(); return; }
+  if (stopped() || document.hidden || scrollY > 100 || (location.hash && location.hash !== '#top')) { finishIntro(); return; }
+  try {
+    if (sessionStorage.getItem('caesar-intro')) { finishIntro(); return; }
+    sessionStorage.setItem('caesar-intro', 'seen');
+  } catch { /* Storage may be blocked. Keep the first-visit experience. */ }
   intro.hidden = false;
   intro.dataset.phase = 'loading';
   root.classList.add('intro-active');
@@ -301,12 +232,11 @@ async function startIntro() {
   } catch { finishIntro(); }
 }
 
-const settleContributionDeck = initializeContributionDeck();
 motionButton.hidden = false;
 selectBrand(currentBrand);
 syncMotion();
 startIntro();
-document.addEventListener('languagechange', () => { settleContributionDeck?.(); selectBrand(currentBrand); syncMotion(); });
+document.addEventListener('languagechange', () => { selectBrand(currentBrand); syncMotion(); });
 motionButton.addEventListener('click', () => { paused = !paused; syncMotion(); });
 reducedMotion.addEventListener('change', syncMotion);
 brandButtons.forEach((button, index) => button.addEventListener('click', () => showBrand(index)));
@@ -315,12 +245,13 @@ heroArt.addEventListener('pointerleave', () => { interacting = heroArt.contains(
 heroArt.addEventListener('focusin', () => { interacting = true; scheduleRotation(); });
 heroArt.addEventListener('focusout', event => { interacting = heroArt.contains(event.relatedTarget); scheduleRotation(); });
 window.addEventListener('scroll', queueScroll, { passive: true });
-window.addEventListener('resize', () => { settleContributionDeck?.(); if (!intro.hidden) finishIntro('resize'); queueScroll(); }, { passive: true });
+window.addEventListener('resize', () => { if (!intro.hidden) finishIntro('resize'); queueScroll(); }, { passive: true });
 // An intro is decoration: any attempt to use the page dismisses it immediately.
 ['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, finishIntro, { once: true, passive: true }));
 document.addEventListener('visibilitychange', () => {
   root.classList.toggle('page-hidden', document.hidden);
   if (document.hidden) { finishIntro(); settleMorph(); previousFrame = undefined; }
+  else ensureMetal();
   scheduleRotation(); queueMetal();
 });
 
@@ -338,11 +269,19 @@ if ('IntersectionObserver' in window) {
   }, { threshold: .12 });
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
   const heroObserver = new IntersectionObserver(entries => {
-    heroVisible = entries[0].isIntersecting;
+    heroVisible = entries[entries.length - 1].isIntersecting;
     heroArt.classList.toggle('art-offscreen', !heroVisible);
     if (!heroVisible) { settleMorph(); previousFrame = undefined; }
+    else ensureMetal();
     scheduleRotation();
     queueMetal();
   });
-  heroObserver.observe(heroArt);
+  if (location.hash && location.hash !== '#top') {
+    // Let the browser land on the fragment before checking the hero's visibility.
+    root.style.scrollBehavior = 'auto';
+    window.addEventListener('load', () => requestAnimationFrame(() => {
+      root.style.removeProperty('scroll-behavior');
+      heroObserver.observe(heroArt);
+    }), { once: true });
+  } else heroObserver.observe(heroArt);
 }

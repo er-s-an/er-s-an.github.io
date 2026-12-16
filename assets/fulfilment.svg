@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" fill="none">
+ <defs>
+  <linearGradient id="metal" x2="1" y2=".26">
+   <stop stop-color="#7795da"/><stop offset=".23" stop-color="#fcffff"/><stop offset=".41" stop-color="#9fbcfa"/><stop offset=".58" stop-color="#d9e6ff"/><stop offset=".81" stop-color="#f5fdff"/><stop offset="1" stop-color="#93affe"/>
+  </linearGradient>
+  <linearGradient id="ink" x2="1" y2="1">
+   <stop stop-color="#0d1e71"/><stop offset=".45" stop-color="#4263fa"/><stop offset=".75" stop-color="#0d249d"/><stop offset="1" stop-color="#132ba1"/>
+  </linearGradient>
+  <path id="sheet" d="M-152 -101h304q14 0 14 14V87q0 14-14 14h-304q-14 0-14-14V-87q0-14 14-14Z"/>
+  <g id="page">
+   <use href="#sheet" transform="translate(7 10)" fill="url(#ink)" stroke="#101e69" stroke-width="3"/>
+   <use href="#sheet" fill="url(#metal)" stroke="#fff" stroke-width="3"/>
+   <path d="M-125 -63h135m-135 22H70m-195 22H14M-125 60h65" stroke="#1a39c8" stroke-width="9"/>
+   <path d="M-125 12H122" stroke="#3850b6" stroke-width="2"/>
+   <path d="M24 58l16-18 4 26 28-27-7 31 23-18 4 9 35-4" stroke="#152680" stroke-width="4"/>
+  </g>
+ </defs>
+ <g stroke="#fff" opacity=".29" stroke-dasharray="3 5">
+  <path d="M22 167L274 32l186 98v155L208 419 22 321ZM22 167l186 98v154m0-154 252-135M274 32v152"/>
+ </g>
+ <g transform="translate(241 281) matrix(.78 -.414 .86 .465 0 0)">
+  <use href="#page"/>
+ </g>
+ <g transform="translate(241 208) matrix(.78 -.414 .86 .465 0 0)">
+  <use href="#page"/>
+  <use href="#sheet" fill="#ff9fdb" stroke="#ffd7ee" stroke-width="3"/>
+  <path d="M-135 -64v128m12-128v128m7-128v128m12-128v128m5-128v128m9-128v128m15-128v128m6-128v128m13-128v128" stroke="#131f65" stroke-width="4"/>
+  <path d="M50 39h71M50 62h40" stroke="#131f65" stroke-width="9"/>
+ </g>
+ <g transform="translate(241 137) matrix(.78 -.414 .86 .465 0 0)">
+  <use href="#page"/>
+ </g>
+ <g transform="translate(345 109) rotate(-14)">
+  <circle r="58" fill="#13237c" transform="translate(-4 8)"/>
+  <circle r="58" fill="#e7ff5c" stroke="#15192e" stroke-width="2"/>
+  <circle r="49" stroke="#15192e" stroke-width="3" stroke-dasharray="1 5"/>
+  <path d="M-24-2l17 19 33-35" stroke="#15192e" stroke-width="11"/>
+ </g>
+ <path d="M64 31v48M40 55h48M47 38l34 34M47 72l34-34" stroke="#e7ff5c" stroke-width="5"/>
+ <path d="M413 310v30m-15-15h30" stroke="white" stroke-width="4"/>
+</svg>

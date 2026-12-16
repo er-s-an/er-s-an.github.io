@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{metaTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="author" content="{{author}}">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="en" href="{{english}}">
+  <link rel="alternate" hreflang="zh-Hans" href="{{chinese}}">
+  <link rel="alternate" hreflang="x-default" href="{{english}}">
+  <link rel="alternate" type="application/rss+xml" title="Caesar · 文章与随笔" href="/writing.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{{title}} · MAKEBOOK">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{image}}">
+  <meta property="og:image:alt" content="MAKEBOOK · {{title}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="{{date}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Aiyakale">
+  <meta name="theme-color" content="#2143ed">
+  <script type="application/ld+json">{{schema}}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=studio-7">
+  <link rel="stylesheet" href="/post.css?v=1">
+</head>
+<body class="post-page" id="top">
+  <header class="post-nav wrap">
+    <a href="/{{code}}/" aria-label="{{home}}"><img width="1400" height="445" src="/assets/caesar-signature.webp" alt="Caesar"></a>
+    <a href="/{{code}}/#writing">← {{all}}</a>
+    <a lang="{{otherLang}}" href="/{{other}}/blog/{{slug}}/">{{switch}}</a>
+  </header>
+  <main>
+    <article>
+      <header class="post-cover">
+        <div class="wrap">
+          <div>
+            <p class="post-kicker">MAKEBOOK <span>✳</span> {{eyebrow}}</p>
+            <h1>{{headline}}</h1>
+            <div class="byline"><a rel="author" href="/{{code}}/#about">{{author}}</a><span>CTO, MAKEBOOK</span><time datetime="{{date}}">{{displayDate}}</time></div>
+          </div>
+          <img width="480" height="420" alt="" src="/assets/fulfilment.svg">
+        </div>
+      </header>
+      <div class="post-content wrap">
+        <nav aria-label="{{contents}}" class="post-index">
+          <p class="eyebrow">{{contents}}</p>
+          {{toc}}
+          <a href="#round">{{funding}}</a>
+        </nav>
+        <div class="post-body">
+          <p class="post-lead">{{lead}}</p>
+          {{sections}}
+          <section id="round" class="post-round">
+            <h2>{{round}}</h2>
+            <p>{{ask}}</p>
+            <a class="button button-dark" href="mailto:3137612974@qq.com?subject=MAKEBOOK%20angel%20round">{{cta}} ↗</a>
+          </section>
+          <aside class="post-links" aria-label="{{resources}}">
+            <p class="eyebrow">{{resources}}</p>
+            {{links}}
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-nav wrap"><a href="/{{code}}/#makebook">← {{projects}}</a><a href="#top">{{back}} ↑</a></footer>
+</body>
+</html>

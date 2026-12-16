@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MAKEBOOK for AI agents | Who checks delivery? · Jiachen Xie</title>
+  <meta name="description" content="MAKEBOOK CTO Jiachen Xie explains how platforms and AI agents verify fulfilment in cross-border trade, how settlement with real funds has begun and why the team is raising an angel round.">
+  <meta name="author" content="Jiachen Xie · Caesar">
+  <link rel="canonical" href="https://er-s-an.github.io/en/blog/makebook/">
+  <link rel="alternate" hreflang="en" href="https://er-s-an.github.io/en/blog/makebook/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://er-s-an.github.io/zh/blog/makebook/">
+  <link rel="alternate" hreflang="x-default" href="https://er-s-an.github.io/en/blog/makebook/">
+  <link rel="alternate" type="application/rss+xml" title="Caesar · 文章与随笔" href="/writing.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="An AI agent can pay. Who checks delivery? · MAKEBOOK">
+  <meta property="og:url" content="https://er-s-an.github.io/en/blog/makebook/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:description" content="MAKEBOOK CTO Jiachen Xie explains how platforms and AI agents verify fulfilment in cross-border trade, how settlement with real funds has begun and why the team is raising an angel round.">
+  <meta property="og:image" content="https://er-s-an.github.io/assets/makebook-en.png">
+  <meta property="og:image:alt" content="MAKEBOOK · An AI agent can pay. Who checks delivery?">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-16T00:00:00+08:00">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@Aiyakale">
+  <meta name="theme-color" content="#2143ed">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "@id": "https://er-s-an.github.io/en/blog/makebook/#article", "url": "https://er-s-an.github.io/en/blog/makebook/", "mainEntityOfPage": "https://er-s-an.github.io/en/blog/makebook/", "inLanguage": "en", "headline": "An AI agent can pay. Who checks delivery?", "description": "MAKEBOOK CTO Jiachen Xie explains how platforms and AI agents verify fulfilment in cross-border trade, how settlement with real funds has begun and why the team is raising an angel round.", "datePublished": "2026-12-16T00:00:00+08:00", "image": "https://er-s-an.github.io/assets/makebook-en.png", "author": {"@type": "Person", "@id": "https://er-s-an.github.io/#person", "name": "Jiachen Xie · Caesar", "url": "https://er-s-an.github.io/en/", "jobTitle": "CTO", "worksFor": {"@type": "Organization", "name": "MAKEBOOK", "url": "https://makebook.xyz", "@id": "https://makebook.xyz/#organization", "alternateName": "MakeBook", "sameAs": ["https://x.com/MakeBookHQ"]}}, "about": {"@type": "Organization", "name": "MAKEBOOK", "url": "https://makebook.xyz", "@id": "https://makebook.xyz/#organization", "alternateName": "MakeBook", "sameAs": ["https://x.com/MakeBookHQ"]}}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=studio-7">
+  <link rel="stylesheet" href="/post.css?v=1">
+</head>
+<body class="post-page" id="top">
+  <header class="post-nav wrap">
+    <a href="/en/" aria-label="Jiachen Xie’s homepage"><img width="1400" height="445" src="/assets/caesar-signature.webp" alt="Caesar"></a>
+    <a href="/en/#writing">← All writing</a>
+    <a lang="zh-Hans" href="/zh/blog/makebook/">简体中文</a>
+  </header>
+  <main>
+    <article>
+      <header class="post-cover">
+        <div class="wrap">
+          <div>
+            <p class="post-kicker">MAKEBOOK <span>✳</span> FIELD NOTES</p>
+            <h1>An AI agent can pay. Who checks delivery?</h1>
+            <div class="byline"><a rel="author" href="/en/#about">Jiachen Xie · Caesar</a><span>CTO, MAKEBOOK</span><time datetime="2026-12-16T00:00:00+08:00">2026.12.16</time></div>
+          </div>
+          <img width="480" height="420" alt="" src="/assets/fulfilment.svg">
+        </div>
+      </header>
+      <div class="post-content wrap">
+        <nav aria-label="In this essay" class="post-index">
+          <p class="eyebrow">In this essay</p>
+          <a href="#problem">Why now</a>
+          <a href="#product">The product</a>
+          <a href="#agent">Agent permissions</a>
+          <a href="#engineering">Engineering</a>
+          <a href="#business">Who pays</a>
+          <a href="#team">Progress and team</a>
+          <a href="#round">Angel round</a>
+        </nav>
+        <div class="post-body">
+          <p class="post-lead">A receipt tells you where the money went. To work out what the seller has earned, you need the contract, the delivery records and a history of payments. MAKEBOOK brings those records together.</p>
+          <section id="problem"><h2>A carrier’s signature leaves a question for finance</h2>
+            <p>Imagine a shipment crossing a border. The carrier marks it delivered. The warehouse flags part of the shipment for another inspection. Procurement points out that the contract allows partial settlement. Finance paid a deposit last week.</p>
+            <p>All four statements can be true. How much does the supplier get today? How much has to wait? Someone has to reconcile the contract, warehouse receipts, inspection records and bank transfers to find out.</p>
+            <p>Give an AI agent responsibility for procurement and the gaps become obvious. A colleague can make sense of “pay for the part that passed.” Software needs to know who can confirm receipt, which records count, what is already in transit and when to ask a person.</p>
+            <blockquote>A payment can take seconds. Fulfilment can span several shipments and several systems.</blockquote>
+          </section>
+          <section id="product"><h2>Trace a settlement decision back to the evidence</h2>
+            <p>MAKEBOOK builds trade fulfilment and settlement infrastructure for platforms, payment teams and AI agents. Through an API, a platform records the agreed terms and names the sources it will accept. MAKEBOOK keeps a version history and returns a signed decision. The platform can verify the signature and inspect the terms and evidence behind each revision.</p>
+            <p>In cross-border procurement, a carrier confirms delivery, a warehouse counts what arrived and an inspection record identifies what passed. Where the contract allows partial settlement, finance can reconcile accepted goods while disputed items wait for review. The company can keep its existing payment channels and approval process.</p>
+            <p>For services, the parties can agree on deliverables, deadlines, an objection period and a reviewer before work begins. When funds are locked, the agreed conditions govern release or refund. A dispute keeps the funds locked until the designated reviewer decides.</p>
+          </section>
+          <section id="agent"><h2>When should an agent stop?</h2>
+            <p>Suppose a supplier emails a purchasing agent to say that a second inspection passed. The contract names the buyer’s warehouse as the source of that evidence. The agent should request the missing warehouse record. Confidence in the email tells us nothing about who has authority to sign off.</p>
+            <p>An agent can use MCP to open and track transactions and check for missing evidence. Proposing terms, confirming delivery and authorizing payment are separate permissions. Companies can delegate tracking and reconciliation while keeping payment approval in their existing systems.</p>
+            <blockquote>Permission to negotiate a price and permission to pay it are two separate decisions.</blockquote>
+          </section>
+          <section id="engineering"><h2>Why would a platform buy this instead of building it?</h2>
+            <p>For a single delivery with one sign-off and one payment, a simple rule may be enough. The harder cases arrive the next day. A warehouse corrects yesterday’s count. A bank confirmation comes in late. The carrier sends the same delivery event twice.</p>
+            <p>Finance needs two answers. Why was yesterday’s payment approved based on the evidence available then? And how much can be paid now, after the correction? Overwriting the old record loses the first answer. Adding up every new event can count the same delivery twice.</p>
+            <p>This is where the engineering matters. Each correction needs a trail back to the original record. Repeated events should count once. Transfers in flight need their own accounting. Making those checks reusable across platforms is the case for buying the service.</p>
+          </section>
+          <section id="business"><h2>Start with teams that reconcile partial deliveries every week</h2>
+            <p>The first customers we want to work with are cross-border platforms that receive goods in batches and payment teams that handle settlement for several merchants. They already have payment tools. Each revision to a delivery record still forces someone to recalculate what is due and what has already been paid.</p>
+            <p>A team can start with redacted historical records. Compare MAKEBOOK’s decision with what finance decided using only the evidence available at the time. Once the differences make sense, run both processes in parallel on one trade route. Finance keeps its usual approval process.</p>
+            <p>The proposed model is a subscription with a per-order fee above the included volume. Several deliveries, corrections or reviews still count as one order. Two useful measures of value are the number of manual checks per transaction and the time between acceptance and financial approval.</p>
+          </section>
+          <section id="team"><h2>Settlement with real funds has begun</h2>
+            <p>MAKEBOOK has started settling transactions with real funds. The next questions are whether a second company can integrate using the same API and configurable rules, and whether finance can independently verify decisions after corrections, partial deliveries and disputes.</p>
+            <p>Founded in July 2026, MAKEBOOK is led by founder and CEO Alan Yang, CTO Jiachen Xie (Caesar) and COO Lele Li. As CTO, I lead platform and smart contract development. My work centers on how rules run, how evidence can be traced and which decisions belong with people.</p>
+            <p>MAKEBOOK won the Injective Blockchain × AI Innovation Track at AdventureX 2026 in Hangzhou. Ninja Labs is incubating the team.</p>
+          </section>
+          <section id="round" class="post-round">
+            <h2>MAKEBOOK is raising an angel round</h2>
+            <p>We’re looking for investors who know cross-border trade, payments infrastructure or AI commerce. Two questions we’d love to discuss are where we can validate recurring demand first and how much of the first integration a second platform could reuse. We also welcome conversations with teams reconciling partial deliveries today.</p>
+            <a class="button button-dark" href="mailto:3137612974@qq.com?subject=MAKEBOOK%20angel%20round">Contact Jiachen ↗</a>
+          </section>
+          <aside class="post-links" aria-label="Further reading">
+            <p class="eyebrow">Further reading</p>
+            <a href="https://makebook.xyz/">Product ↗</a>
+            <a href="https://makebook.xyz/how-we-check/">How verification works ↗</a>
+            <a href="https://makebook.xyz/docs/">API docs ↗</a>
+            <a href="https://makebook.xyz/agents/">Agent integration ↗</a>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="post-nav wrap"><a href="/en/#makebook">← Back to the project</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

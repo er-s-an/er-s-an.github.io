@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>谢佳辰 Caesar · 文章与随笔</title>
+    <link>https://er-s-an.github.io/zh/#writing</link>
+    <description>谢佳辰的创业笔记、工程实践与模型评测</description>
+    <language>zh-CN</language>
+    <item>
+      <title>AI Agent 会付款，谁来验收？</title>
+      <description>MAKEBOOK CTO 谢佳辰谈跨境采购和服务交易。平台与 AI Agent 如何根据合同、验收凭证和争议记录判断应付金额？本文介绍交易履约与结算基础设施、真实资金进展、商业模式和天使轮融资计划。</description>
+      <link>https://er-s-an.github.io/zh/blog/makebook/</link>
+      <guid>https://er-s-an.github.io/zh/blog/makebook/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>实测MiniMax M4：闫俊杰是如何成为短剧男主的</title>
+      <description>用约 10 亿 Token 测了交互网页、科普短片和闯关游戏。MiniMax M4 连 Kimi 那颗蓝球的反光都画出来了，可一上手就发现，Boss 出招时的无敌时间太长了。</description>
+      <link>https://mp.weixin.qq.com/s/JeJZ6oaS-48gmMdTK-gXzA</link>
+      <guid>https://mp.weixin.qq.com/s/JeJZ6oaS-48gmMdTK-gXzA</guid>
+      <pubDate>Mon, 07 Dec 2026 17:20:42 +0800</pubDate>
+    </item>
+    <item>
+      <title>DeepSeek才是姚顺雨的意难忘</title>
+      <description>只给一张参考图，模型能把它做成游戏吗？把腾讯混元 HY4、DeepSeek 和 GPT-6.1 Terra 放到同一组任务里，看它们怎么操作电脑，能否独立完成耗时的工作。</description>
+      <link>https://mp.weixin.qq.com/s/eKSEQGT96DfqBqILkpp4Bg</link>
+      <guid>https://mp.weixin.qq.com/s/eKSEQGT96DfqBqILkpp4Bg</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 +0800</pubDate>
+    </item>
+    <item>
+      <title>5亿Token实测Kimi K3：我看到了核弹，也看到高昂的成本</title>
+      <description>从游戏原型到给 Agent 用的视频剪辑工具，Kimi K3 能独立完成多少？哪些步骤需要看画面才能继续？这次实测也算了每项任务的成本。</description>
+      <link>https://news.qq.com/rain/a/20260718A0AXJ700</link>
+      <guid>https://news.qq.com/rain/a/20260718A0AXJ700</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0800</pubDate>
+    </item>
+  </channel>
+</rss>
